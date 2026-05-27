@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Rafael Pah | Animador 2D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #111111;
+      color: #F2F5EA;
+      overflow-x: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .glow::before,
+    .glow::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(204,255,0,0.08);
+      border-radius: 50%;
+      filter: blur(120px);
+    }
+
+    .glow::before {
+      top: -200px;
+      left: -100px;
+    }
+
+    .glow::after {
+      bottom: -200px;
+      right: -100px;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 8%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .tag {
+      color: #CCFF00;
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.9;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    p {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .button {
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #F2F5EA;
+      display: inline-block;
+    }
+
+    .button:hover {
+      border-color: #CCFF00;
+      color: #CCFF00;
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      background: #CCFF00;
+      color: #111111;
+      border: none;
+      font-weight: 700;
+    }
+
+    .logo-card {
+      background: #1A1A1A;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 40px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(204,255,0,0.08), transparent);
+    }
+
+    .logo-card img {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-wrapper {
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 48px;
+      background: #1A1A1A;
+    }
+
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      display: block;
+    }
+
+    /* SOBRE / EXPERIÊNCIA */
+
+    .about-layout {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 80px;
+    }
+
+    .about-content {
+      flex: 1;
+      max-width: 760px;
+    }
+
+    .about-text-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .about-text-grid p {
+      margin: 0;
+    }
+
+    .about-figure {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-figure img {
+      width: 320px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 80px 6%;
+      }
+
+      .logo-card {
+        min-height: 320px;
+      }
+
+      .about-layout {
+        flex-direction: column;
+        gap: 48px;
+      }
+
+      .about-text-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-figure {
+        width: 100%;
+      }
+
+      .about-figure img {
+        width: 220px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="glow"></div>
+
+  <!-- HERO -->
+
+  <section>
+
+    <div class="container hero">
+
+      <div>
+
+        <div class="tag">
+          animação & ensino
+        </div>
+
+        <h1>
+          Rafael Pah
+        </h1>
+
+        <p>
+          Animação 2D, Supervisão de Animação, Consultoria e Ensino.
+        </p>
+
+        <div class="buttons">
+
+          <a href="#experiencia" class="button">
+            Experiência
+          </a>
+
+          <a href="#portfolio" class="button primary">
+            Portfólio
+          </a>
+
+          <a href="cursos.html" target="_blank" class="button">
+            Cursos
+          </a>
+
+          <a href="#contato" class="button">
+            Contato
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="logo-card">
+        <img src="https://i.imgur.com/iHore0I.png" alt="Pah Logo">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PORTFÓLIO -->
+
+  <section id="portfolio">
+
+    <div class="container">
+
+      <div class="tag">
+        portfólio
+      </div>
+
+      <h2>
+        Reel / 2026
+      </h2>
+
+      <p>
+        Aproximadamente 1 minuto de cenas animadas. Algumas de trabalho e outras de projetos autorais.
+      </p>
+
+<div class="video-wrapper">
+<!-- xU85ON6kqAE -->
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/xU85ON6kqAE" title="Reel" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" 'Referrer-Policy': 'strict-origin-when-cross-origin' allowfullscreen></iframe>
+
+</div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+
+  <section id="experiencia">
+
+    <div class="container">
+
+      <div class="about-layout">
+
+        <div class="about-content">
+
+          <div class="tag">
+            SOBRE
+          </div>
+
+          <h2>
+            Experiência
+          </h2>
+
+          <div class="about-text-grid">
+
+            <p>
+              Atualmente trabalhando como animador em uma série brasileira.
+            </p>
+
+            <p>
+              Comecei em 2009, no mercado de séries animadas para TV.
+            </p>
+
+            <p>
+              Somando mais de 15 anos de experiência, passando por diversos estúdios, departamentos e estados do país, além de alguns trabalhos para o exterior.
+            </p>
+
+            <p>
+              Há 8 anos trabalho no meu escritório em casa, prestando serviço de animação, supervisão, direção, rig e consultoria.
+            </p>
+
+            <p>
+              Já trabalhei em séries, clipes, curtas e longa-metragens.
+            </p>
+
+            <p>
+              Alguns destaques são: animação em Rick and Morty, supervisão em projetos da Sanrio para Hello Kitty, direção de animação publicitária em Oreo Faz de Contos e supervisão de animação 2D no filme Teca e Tuti.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="about-figure">
+          <img src="https://i.imgur.com/1LI81Km.png" alt="Rafael Pah">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTATO -->
+
+  <section id="contato">
+
+    <div class="container contact">
+
+      <div class="tag">
+        contato
+      </div>
+
+      <h2>
+        Vamos conversar.
+      </h2>
+
+      <p style="max-width: 700px; margin: 0 auto;">
+        Disponível para animação 2D, supervisão, direção, consultoria e projetos autorais.
+      </p>
+
+      <div class="buttons" style="justify-content: center; margin-top: 48px;">
+
+        <a href="mailto:rafaelpah@gmail.com" class="button primary">
+          Enviar Email
+        </a>
+
+        <a href="https://instagram.com/rafaelpah" target="_blank" class="button">
+          Instagram
+        </a>
+
+        <a href="https://youtube.com/@rafaelpah" target="_blank" class="button">
+          YouTube
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
